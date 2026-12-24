@@ -1,0 +1,10 @@
+name = "cmoore-3d-math"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "404-page"
+
+[[routes]]
+pattern = "3d-math.cmoore.dev"
+custom_domain = true

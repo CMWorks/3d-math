@@ -1,0 +1,6 @@
+# Lets browsers reuse files in /assets for a day without checking for updates.
+# This is safe because their names contain a hash, so a changed file always gets a new name.
+# Not longer, because this also applies to "not found" responses. A visitor who loads the page
+# while a deploy is still rolling out could otherwise be stuck with a missing file for as long.
+/assets/*
+    Cache-Control: public, max-age=86400

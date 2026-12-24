@@ -1,0 +1,390 @@
+:root {
+    --text: #111;
+    --quiet: #5c5c5c;
+    --line: #ddd;
+    --page: #fff;
+    --error: #b3261e;
+
+    color-scheme: light;
+    accent-color: var(--text);
+    font-family: "Schibsted Grotesk Variable", system-ui, sans-serif;
+    line-height: 1.5;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+body {
+    background: var(--page);
+    color: var(--text);
+}
+
+a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.22em;
+}
+
+a:hover {
+    text-decoration-thickness: 3px;
+}
+
+:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 2px;
+}
+
+/* Layout: the graph on the left and the controls on the right */
+
+.app {
+    display: grid;
+    grid-template: auto 1fr / 1fr 400px;
+    height: 100svh;
+}
+
+header {
+    grid-column: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 0 20px;
+    padding: 24px 24px 16px;
+    overflow: hidden;
+}
+
+h1 {
+    font-size: 2rem;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+}
+
+.view {
+    grid-area: 1 / 1 / 3 / 2;
+    position: relative;
+    min-width: 0;
+}
+
+main {
+    overflow-y: auto;
+    padding: 0 24px 24px;
+    /* Keeps the outline of a focused control away from the edge. */
+    scroll-padding: 16px;
+}
+
+/* Both leave room for the scrollbar, so that they stay lined up. */
+header,
+main {
+    scrollbar-gutter: stable;
+}
+
+/* Graph */
+
+.graph,
+.canvas,
+.canvas canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.canvas canvas:focus-visible {
+    outline-offset: -3px;
+}
+
+.graph-error {
+    position: absolute;
+    inset: 40% 20px auto;
+    text-align: center;
+}
+
+.view > .formula {
+    position: absolute;
+    top: 24px;
+    left: 28px;
+    max-width: calc(100% - 56px);
+    /* Without this, roots are a little too wide and get a scrollbar. */
+    padding-right: 4px;
+    font-size: 1.25rem;
+    /* Lets the pointer reach the graph behind it. */
+    pointer-events: none;
+}
+
+.view > .formula > span {
+    display: block;
+}
+
+.views {
+    position: absolute;
+    bottom: 24px;
+    left: 28px;
+    display: flex;
+    gap: 12px;
+}
+
+/* Controls */
+
+.panel {
+    padding-block: 16px;
+    border-bottom: 1px solid var(--line);
+}
+
+.panel > * + * {
+    margin-top: 16px;
+}
+
+summary {
+    font-size: 1.15rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+}
+
+fieldset {
+    padding: 0;
+    border: 0;
+}
+
+.field > label,
+legend {
+    display: block;
+    margin-bottom: 4px;
+    padding: 0;
+    font-weight: 600;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+    height: 44px;
+    padding: 0 12px;
+    border: 1px solid #767676;
+    border-radius: 0;
+    background: var(--page);
+    color: inherit;
+    font: inherit;
+}
+
+input[type="text"] {
+    width: 100%;
+}
+
+input[aria-invalid="true"] {
+    border-color: var(--error);
+}
+
+.hint,
+.error {
+    margin-top: 4px;
+    font-size: 0.875rem;
+}
+
+.hint {
+    color: var(--quiet);
+}
+
+.error {
+    color: var(--error);
+}
+
+/*
+ * A message can appear while the user clicks on something else. There is always room for two lines,
+ * because the click would miss if the message pushed the controls down.
+ */
+.text-field > p {
+    min-height: 3em;
+}
+
+.text-field + *,
+.ranges + * {
+    margin-top: 4px;
+}
+
+/* The ranges share one line for messages under the boxes. */
+.ranges {
+    display: grid;
+    grid-template: auto auto minmax(1.6rem, auto) / repeat(3, 1fr);
+    column-gap: 12px;
+}
+
+.ranges > .text-field {
+    display: contents;
+}
+
+.ranges label {
+    grid-row: 1;
+}
+
+.ranges input {
+    grid-row: 2;
+}
+
+.ranges p {
+    grid-area: 3 / 1 / 4 / 4;
+    min-height: 0;
+}
+
+.ranges > .text-field:has(.error) ~ .text-field > p {
+    display: none;
+}
+
+/* The same colors as the axes in the graph */
+.axis-x {
+    border-bottom: 3px solid #f00;
+}
+
+.axis-y {
+    border-bottom: 3px solid #0f0;
+}
+
+.options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    cursor: pointer;
+}
+
+.option input {
+    width: 18px;
+    height: 18px;
+    flex: none;
+}
+
+.slider {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.slider input[type="range"] {
+    flex: 1;
+    min-width: 0;
+}
+
+.slider input[type="number"] {
+    width: 84px;
+}
+
+.colors {
+    display: flex;
+    gap: 20px;
+}
+
+input[type="color"] {
+    display: block;
+    width: 64px;
+    height: 44px;
+    padding: 4px;
+    border: 1px solid #767676;
+    background: var(--page);
+    cursor: pointer;
+}
+
+dl {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 20px;
+}
+
+dd {
+    font-weight: 600;
+}
+
+.formula {
+    overflow: auto hidden;
+}
+
+button {
+    min-height: 44px;
+    padding: 8px 18px;
+    border: 1px solid var(--text);
+    background: var(--page);
+    color: inherit;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* Touch screens would keep this style after a tap. */
+@media (hover: hover) {
+    button:hover:enabled {
+        background: var(--text);
+        color: var(--page);
+    }
+}
+
+button:disabled {
+    border-color: var(--line);
+    color: var(--quiet);
+    cursor: default;
+}
+
+.credit {
+    margin-top: 20px;
+    color: var(--quiet);
+    font-size: 0.875rem;
+}
+
+/* On narrow screens the graph stays at the top while the controls scroll under it. */
+@media (max-width: 720px), (max-width: 1024px) and (orientation: portrait) {
+    html {
+        /* Keeps the focused control out from under the graph. */
+        scroll-padding: calc(46svh + 40px) 0 16px;
+    }
+
+    .app {
+        display: block;
+        height: auto;
+    }
+
+    header,
+    main {
+        scrollbar-gutter: auto;
+    }
+
+    header {
+        padding: 16px 20px;
+    }
+
+    h1 {
+        font-size: 1.6rem;
+    }
+
+    .view {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+        height: 46svh;
+        border-bottom: 1px solid var(--line);
+        background: var(--page);
+    }
+
+    .view > .formula {
+        top: 12px;
+        left: 20px;
+        max-width: calc(100% - 40px);
+        font-size: 1.1rem;
+    }
+
+    .views {
+        bottom: 12px;
+        left: 20px;
+    }
+
+    main {
+        padding: 0 20px 24px;
+    }
+
+    .option {
+        min-height: 44px;
+    }
+}
